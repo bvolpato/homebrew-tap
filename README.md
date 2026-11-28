@@ -2,6 +2,29 @@
 
 Homebrew tap for Bruno Volpato tools.
 
+## Blitz
+
+Blitz keeps notes, tasks and projects in your own Markdown folder. Capture an idea in the Inbox, choose ready tasks for Today and open one task with its working note in Focus.
+
+Install the prebuilt app and CLI with [Homebrew](https://brew.sh/).
+
+```sh
+brew install bvolpato/tap/blitz
+blitz
+```
+
+- On **macOS 26 or later** (Apple silicon or Intel), Blitz opens a native app. Press `⌃⌥N` for Quick Note. The build is ad hoc signed and has no Apple notarization.
+- On **Linux** (x86-64 or ARM64), run `blitz setup app` to register a desktop icon and note links. On Debian or Ubuntu, run `sudo apt install python3-gi gir1.2-webkit2-4.1` to enable the GTK window. Without the desktop runtime, Blitz opens a browser window.
+- **Without a display**, run `blitz init ~/Notes`, then `blitz today`. The short command is `bl`.
+
+In the capture box, `Ctrl+J` inserts a line break and `Enter` saves. You can write and plan offline. If your notes folder has a Git remote, Blitz pushes changes by default.
+
+For the optional Librarian, sign in to Claude Code, Codex or Antigravity CLI. Run `blitz harness` to check which CLI was detected. Automatic selection tries `claude`, `codex`, then `agy`. Pin one in **Settings → Librarian** to keep using it. The selected provider receives your request and the note text the agent reads.
+
+Use a recent Codex CLI with `codex debug models --bundled` or Antigravity CLI 1.5.18 or later with ACP. If Antigravity needs a separate sign-in, copy the command from Librarian settings.
+
+Run `brew upgrade bvolpato/tap/blitz` to update. The [release page](https://github.com/bvolpato/homebrew-tap/releases?q=blitz) also has standalone Linux binaries and checksums.
+
 ## Usage
 
 ```bash
@@ -14,6 +37,7 @@ brew install sweetspot
 
 ## Managed formulae
 
+- `blitz` - Markdown notes, tasks and a desktop app for macOS and Linux.
 - `promptlatch` - Local secret-redacting LLM proxy and Python library (`bvolpato/promptlatch`)
 - `ivygrep` - Semantic grep for codebases, using local lexical and vector search (`bvolpato/ivygrep`)
 - `mmdg` - native Mermaid renderer in Go (`bvolpato/mermaid-go-renderer`)
@@ -21,7 +45,7 @@ brew install sweetspot
 
 ## Release automation
 
-Formula updates are automated by GitHub Actions / GoReleaser from:
+Blitz packages are published in this tap under `blitz-v*` tags. The other tools use these repositories for releases.
 
 - `https://github.com/bvolpato/promptlatch` (Python, manual release formula update)
 - `https://github.com/bvolpato/ivygrep` (Rust, GitHub Actions)
