@@ -9,7 +9,7 @@ fail() {
 
 # Finish reading the script before making changes when it is piped to sh.
 main() {
-    version=0.3.1
+    version=0.4.0
     tag=blitz-v$version
     program=blitz
     platform=$(uname -s):$(uname -m)
@@ -19,15 +19,15 @@ main() {
             [ "${os%%.*}" -ge 26 ] || fail "This app needs macOS 26 or later."
             build=macos-universal
             program=Blitz.app/Contents/Helpers/blitz
-            expected=612fd0a57978c3d9b37bc63d0900d90344f21d436592e98b469d58c77840864c
+            expected=7d1bf3cd7091f1eb8575c21e8662a233dc9073395e00433e7444083d1ae1f7bf
             ;;
         Linux:x86_64)
             build=linux-x86_64-musl
-            expected=76b5d35f1e26f60e20e5ffeb0d8342db85654d8f7c9d3d26e19c9bac4348bb53
+            expected=cb13797048e1762638ed42c0bffd48a81fe81068726cb6b2359cf2d0c11b178e
             ;;
         Linux:aarch64|Linux:arm64)
             build=linux-aarch64-musl
-            expected=d5eb3f710763334d9ee365cb90bf9f9c38deac3e23f9ee094ef1ec3d35582b7a
+            expected=38d5212f35e4b89ba194ab900cd6b4c23c9e8cef09d8a37f84223aed48b922a3
             ;;
         *) fail "Unsupported platform $platform. Blitz needs macOS or Linux on ARM64 or x86-64." ;;
     esac

@@ -36,9 +36,15 @@ To update, run `brew upgrade bvolpato/tap/blitz` and reopen Blitz.
 
 In the capture box, `Ctrl+J` inserts a line break and `Enter` saves. You can write and plan offline. If your notes folder has a Git remote, Blitz pushes changes by default.
 
+The editor displays Markdown tables and highlights code by language. Click `</>` to edit the source. The copy button beside it copies the full Markdown.
+
 For the optional Librarian, sign in to Claude Code, Codex or Antigravity CLI. Run `blitz harness` to check which CLI was detected. Automatic selection tries `claude`, `codex`, then `agy`. Pin one in **Settings → Librarian** to keep using it. The selected provider receives your request and the note text the agent reads.
 
 Use a recent Codex CLI with `codex debug models --bundled` or Antigravity CLI 1.5.18 or later with ACP. If Antigravity needs a separate sign-in, copy the command from Librarian settings.
+
+Open a note and ask the Librarian to edit it during the conversation. To ask about a screenshot, paste it in Chat or use the paperclip to choose a picture from the open note or Inbox. The model can receive a preview and the text recognized locally. Select **Text only** to keep the picture out of the model request. New pictures stay in the vault and can sync through Git.
+
+On macOS, image questions use Apple Vision. On Linux, install Tesseract and its language data. For English on Debian or Ubuntu, run `sudo apt install tesseract-ocr tesseract-ocr-eng`. To use other installed languages, put a setting such as `ocr_languages = "por+eng"` before the first section of `~/.config/blitz/config.toml`.
 
 Run `blitz setup app --remove` to remove the shortcut or desktop launcher. Your app and notes stay in place. The [releases](https://github.com/bvolpato/homebrew-tap/releases?q=blitz) also include standalone packages and checksums.
 
