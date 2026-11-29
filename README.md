@@ -6,15 +6,32 @@ Homebrew tap for Bruno Volpato tools.
 
 Blitz keeps notes, tasks and projects in your own Markdown folder. Capture an idea in the Inbox, choose ready tasks for Today and open one task with its working note in Focus.
 
-Install the prebuilt app and CLI with [Homebrew](https://brew.sh/).
+### Quick install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/bvolpato/homebrew-tap/main/install-blitz.sh | sh
+```
+
+The [installer](install-blitz.sh) verifies the download against a pinned SHA-256 checksum, installs under `~/.local` and runs `blitz setup app`. It needs no administrator access. Run `blitz` or `~/.local/bin/blitz` to open the app.
+
+To update, quit Blitz and run the installer again. It keeps previous releases under `~/.local/opt/blitz`.
+
+### Homebrew
+
+If you use [Homebrew](https://brew.sh/), run these commands.
 
 ```sh
 brew install bvolpato/tap/blitz
+blitz setup app
 blitz
 ```
 
-- On **macOS 26 or later** (Apple silicon or Intel), Blitz opens a native app. Press `⌃⌥N` for Quick Note. The build is ad hoc signed and has no Apple notarization.
-- On **Linux** (x86-64 or ARM64), run `blitz setup app` to register a desktop icon and note links. On Debian or Ubuntu, run `sudo apt install python3-gi gir1.2-webkit2-4.1` to enable the GTK window. Without the desktop runtime, Blitz opens a browser window.
+To update, run `brew upgrade bvolpato/tap/blitz` and reopen Blitz.
+
+### Desktop setup
+
+- On **macOS 26 or later** (Apple silicon or Intel), setup makes Blitz available in Applications and registers `blitz://` links. Press `⌃⌥N` for Quick Note. The public build is ad hoc signed and has no Apple notarization.
+- On **Linux** (x86-64 or ARM64), setup registers a desktop icon and note links. On Debian or Ubuntu, run `sudo apt install python3-gi gir1.2-webkit2-4.1` to enable the GTK window. Without the desktop runtime, Blitz opens a browser window.
 - **Without a display**, run `blitz init ~/Notes`, then `blitz today`. The short command is `bl`.
 
 In the capture box, `Ctrl+J` inserts a line break and `Enter` saves. You can write and plan offline. If your notes folder has a Git remote, Blitz pushes changes by default.
@@ -23,7 +40,7 @@ For the optional Librarian, sign in to Claude Code, Codex or Antigravity CLI. Ru
 
 Use a recent Codex CLI with `codex debug models --bundled` or Antigravity CLI 1.5.18 or later with ACP. If Antigravity needs a separate sign-in, copy the command from Librarian settings.
 
-Run `brew upgrade bvolpato/tap/blitz` to update. The [release page](https://github.com/bvolpato/homebrew-tap/releases?q=blitz) also has standalone Linux binaries and checksums.
+Run `blitz setup app --remove` to remove the shortcut or desktop launcher. Your app and notes stay in place. The [releases](https://github.com/bvolpato/homebrew-tap/releases?q=blitz) also include standalone packages and checksums.
 
 ## Usage
 
